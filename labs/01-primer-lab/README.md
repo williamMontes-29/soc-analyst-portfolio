@@ -1,1 +1,1 @@
-# Laboratorio 01 - CyberDefenders
+labs/01-poisoned-credentials/
