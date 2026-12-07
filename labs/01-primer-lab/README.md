@@ -15,6 +15,7 @@ Se analizó la captura de tráfico `PoisonedCredentials.pcap` para investigar un
 ### Q1. Consulta con error tipográfico
 - **Hallazgo:** `fileshaare`
 - **Evidencia:** Mediante el filtro `llmnr and ip.src == 192.168.232.162`, se detectó que el host `192.168.232.162` envió consultas multicast a `224.0.0.252` buscando el recurso mal escrito `fileshaare` (en lugar de `fileshare`).
+![Evidencia de Wireshark](image002.jpg)
 
 ### Q2. Dirección IP de la máquina maliciosa (Rogue Machine)
 - **Hallazgo:** `192.168.232.215`
