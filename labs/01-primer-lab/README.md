@@ -30,7 +30,7 @@ Se analizó la captura de tráfico `PoisonedCredentials.pcap` para investigar un
 ### Q4. Cuenta de usuario comprometida
 - **Hallazgo:** `janesmith`
 - **Evidencia:** Filtrando por `smb2` / `ntlmssp`, en el paquete **242** (`Session Setup Request, NTLMSSP_AUTH`) se identificó la autenticación bajo el dominio y usuario `cybercactus.local\janesmith`.
-![Evidencia de Wireshark](image0010.jpg)
+![Evidencia de Wireshark](image010.jpg)
 ### Q5. Hostname de la máquina accedida vía SMB
 - **Hallazgo:** `AccountingPC`
 - **Evidencia:** En el paquete **241** (`Session Setup Response, NTLMSSP_CHALLENGE`), dentro del campo `Target Info` (`NetBIOS computer name` / `DNS computer name`), se confirmó que la IP `192.168.232.176` corresponde al equipo `AccountingPC.cybercactus.local`.
