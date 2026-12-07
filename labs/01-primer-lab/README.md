@@ -20,15 +20,17 @@ Se analizó la captura de tráfico `PoisonedCredentials.pcap` para investigar un
 ### Q2. Dirección IP de la máquina maliciosa (Rogue Machine)
 - **Hallazgo:** `192.168.232.215`
 - **Evidencia:** Al filtrar por `llmnr`, se observó que `192.168.232.215` respondió mediante paquetes `Standard query response` suplantando el nombre solicitado.
+![Evidencia de Wireshark](image006.jpg)
 
 ### Q3. Segunda máquina afectada por respuestas envenenadas
 - **Hallazgo:** `192.168.232.176`
 - **Evidencia:** En el tráfico `LLMNR` y `SMB2` se identificó que `192.168.232.176` también recibió respuestas envenenadas y posteriormente fue objetivo de conexiones SMB desde el equipo atacante.
+![Evidencia de Wireshark](image008.jpg)
 
 ### Q4. Cuenta de usuario comprometida
 - **Hallazgo:** `janesmith`
 - **Evidencia:** Filtrando por `smb2` / `ntlmssp`, en el paquete **242** (`Session Setup Request, NTLMSSP_AUTH`) se identificó la autenticación bajo el dominio y usuario `cybercactus.local\janesmith`.
-
+![Evidencia de Wireshark](image0010.jpg)
 ### Q5. Hostname de la máquina accedida vía SMB
 - **Hallazgo:** `AccountingPC`
 - **Evidencia:** En el paquete **241** (`Session Setup Response, NTLMSSP_CHALLENGE`), dentro del campo `Target Info` (`NetBIOS computer name` / `DNS computer name`), se confirmó que la IP `192.168.232.176` corresponde al equipo `AccountingPC.cybercactus.local`.
